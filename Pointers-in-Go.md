@@ -126,7 +126,7 @@ func main() {
 And of course, the other way around works too:
 
 ```golang
-  bloodsport = &jcvd // a pointer
+  bloodsport := &jcvd // a pointer
 
   bloodsport.doesTheSplits() // auto-dereferences to (*actorOfTheYear).doesTheSplits()
 
