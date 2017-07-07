@@ -10,7 +10,7 @@ A pointer is a variable whose value is an *address to another value (in memory)*
 
 ##### ... meaning what?
 
-Most languages we've worked with (Ruby, Java, Javascript) are **"call-by-object/sharing"** languages (i.e. not truly call-by-reference, but kinda-sorta "feels" like it). This means that when passing declared values to functions as arguments, the function can **operate on the original value** because it is assigned (copy of) a reference to the original.
+Most languages we've worked with (Ruby, Java, Javascript) are **"call-by-object/sharing"** languages (i.e. not truly call-by-reference, but kinda-sorta "feels" like it). This means that when passing declared values to functions as arguments, the function can **operate on the original value** because it is assigned (a copy of) a reference to the original.
 
 In **"call-by-value"** languages like Go, argument psssing to functions are evaluated differently; functions are assigned and operate on **deep copies of passed-in values**, and therefore do not modify the originals. It's worth noting that this is potentially expensive, as deep-copies on large structures double the storage and take cycles to duplicate.
 
