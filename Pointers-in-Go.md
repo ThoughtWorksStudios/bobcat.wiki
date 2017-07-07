@@ -32,7 +32,7 @@ At first glance, one would think `changeName()` would update the `name` property
 
 Ok, you're a hard sell. Try it yourself at [https://play.golang.org](https://play.golang.org):
 
-```
+```golang
 kyle := Person{name: "Kyle"}
 fmt.Println("Boom, it's", kyle.name) // => "Boom, it's Kyle"
 
@@ -53,7 +53,7 @@ func changeNameForRealThisTime(p *Person, newName string) {
 
 So now, `changeNameForRealThisTime` takes a pointer to `Person`, allowing us to modify the original value:
 
-```
+```golang
 // note that we use an ampersand '&' to get a pointer from a value
 changeNameForRealThisTime(&kyle, "Baron von Fancy Pants")
 
