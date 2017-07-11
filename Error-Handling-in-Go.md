@@ -75,7 +75,25 @@ In this example the ApproxSqrt will return an error for a negative argument. The
 ```
 ##### Note: `fmt` and other similar packages such as `log` will get the string value of `err` by calling `Error()` method. 
 
-Now lets make the error more useful. It's the error implementation's responsibility to provide context. So let's make our `basicError` do that.
+### The errors package and fmt.Errorf
+The [errors](https://golang.org/src/errors/errors.go) package already implements an error `errorString` that is identical to our `basicError` but it includes a `New` function. 
+
+```
+type errorString struct { // same as our basicError
+  s string
+}  
+
+func (e *errorString) Error() string { // implemented the exact same as our basicError
+  return e.s
+}
+
+func New(text string) error {  // additional method provided by error package
+  return &errorString{text}
+}
+```
+The reason this is notable is because this is what is being used under the hood of `Errorf` in the `fmt` package. It formats the string the same as `Printf` but returns an error (created by `errors.New`)
+
+We can use this to make our error more useful. It's the error implementation's responsibility to provide context. So lets use `Errorf` to do that. 
 
 ```golang
 package main
@@ -84,7 +102,41 @@ import (
   "fmt"
 )
 
-type ErrNegativeSqrt float64 // creating a new error type ErrNegativeSqrt
+func ApproxSqrt(x float64) (float64, error) {
+  if x < 0 {
+    return 0, fmt.Errorf("Cannot square root a negative number: %g", x) //we can use Errorf to create a new error of errorString type to allow us to provide the context of the negative argument 
+  }
+  z := float64(1)
+  for n := 0; n < 10; n++ {
+    z -= (z*z - x) / (2*z)
+  }
+  return z, nil
+}
+
+func main () {
+  x, err := ApproxSqrt(-9)
+  if err != nil {
+    fmt.Println(err) // => Cannot square root a negative number: -9
+  }
+  fmt.Println(x) // => 0
+}
+```
+`Errorf` is enough for most cases as many times the calling code will **handle** errors just by printing or logging the error. 
+
+###When Errorf isn't enough
+
+While `Errorf` is a convenient way to return an error and will suffice, defining a new error does have it's benefits. Calling code can use type assertion to check for a specific error and handle it accordingly.
+
+So let's revisit our example.
+
+```golang
+package main
+
+import (
+  "fmt"
+)
+
+type ErrNegativeSqrt float64 // creating a new error type ErrNegativeSqrt. Note: because error is an interface we can use arbitrary data structures (such as float64) as error values
 
 func (e ErrNegativeSqrt) Error() string { // making it an error by implementing the Error() method of the interface
   return fmt.Sprintf("cannot Sqrt negative number: %g.", e) 
@@ -92,7 +144,7 @@ func (e ErrNegativeSqrt) Error() string { // making it an error by implementing 
 
 func ApproxSqrt(x float64) (float64, error) {
   if x < 0 {
-    return 0, ErrNegativeSqrt(x)
+    return 0, ErrNegativeSqrt(x) // => return error of type ErrNegativeSqrt
   }
   z := float64(1)
   for n := 0; n < 10; n++ {
@@ -102,8 +154,16 @@ func ApproxSqrt(x float64) (float64, error) {
 }
 
 func main() {
-  fmt.Println(Sqrt(9)) // => 3, nil 
-  fmt.Println(Sqrt(-9)) // => 0, "cannot Sqrt negative number: -9"
+  x, err := ApproxSqrt(-9)
+  if err != nil {    	
+    if t, ok := err.(ErrNegativeSqrt); ok {
+      fmt.Println("this is a special kind of error to be handled differently") // => this is a dumb example, but hopefully you get the point
+    }
+    fmt.Println(err) // => Cannot square root a negative number: -9
+  }
+  fmt.Println(x)
 }
 ```
+This example is obviously very contrived because I can't think of you might want to handle a `ErrNegativeSqrt` differently, but hopefully you get the gist. A real world example is the `json` package which when it receives a `syntaxError` it does more calculations to determine the line of the the error.
 
+ 
