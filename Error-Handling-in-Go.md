@@ -168,7 +168,6 @@ This example is obviously very contrived because I can't think of you might want
 
 
 Recommended reading:
-https://davidnix.io/post/error-handling-in-go/
-https://blog.golang.org/error-handling-and-go
-https://blog.golang.org/errors-are-values
- 
+* https://davidnix.io/post/error-handling-in-go/
+* https://blog.golang.org/error-handling-and-go
+* https://blog.golang.org/errors-are-values
