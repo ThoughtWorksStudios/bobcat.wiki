@@ -123,7 +123,7 @@ func main () {
 ```
 `Errorf` is enough for most cases as many times the calling code will **handle** errors just by printing or logging the error. 
 
-###When Errorf isn't enough
+### When Errorf isn't enough
 
 While `Errorf` is a convenient way to return an error and will suffice, defining a new error does have it's benefits. Calling code can use type assertion to check for a specific error and handle it accordingly.
 
@@ -166,4 +166,9 @@ func main() {
 ```
 This example is obviously very contrived because I can't think of you might want to handle a `ErrNegativeSqrt` differently, but hopefully you get the gist. A real world example is the `json` package which when it receives a `syntaxError` it does more calculations to determine the line of the the error.
 
+
+Recommended reading:
+https://davidnix.io/post/error-handling-in-go/
+https://blog.golang.org/error-handling-and-go
+https://blog.golang.org/errors-are-values
  
