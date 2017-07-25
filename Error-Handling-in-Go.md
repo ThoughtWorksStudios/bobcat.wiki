@@ -47,7 +47,7 @@ import (
   "fmt"
 )
 
-type basicError struct { // creating a basic new error type 
+type basicError struct { // creating a new basic error 
   s string
 }  
 
