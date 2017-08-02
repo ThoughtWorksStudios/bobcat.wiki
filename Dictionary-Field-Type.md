@@ -79,7 +79,7 @@ Which would output something like:
 }
 ```
 
-### Custom Dictionary Formats and Composite Formats (WIP)
+### Custom Dictionary Formats and Composite Formats
 
 A good example of composite formats is the full name dictionary format ([full_names_format](https://github.com/ThoughtWorksStudios/datagen/blob/master/dictionary/data/en/full_names_format)). It contains the following 
 ```
