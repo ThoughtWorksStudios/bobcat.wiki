@@ -2,7 +2,7 @@
 
 The dictionary field type can be used to generate a value from a list of possibilities. This tool offers a handful of builtin dictionaries, and is able to use custom dictionaries provided by the user.
 
-#### Builtin dictionary types
+### Builtin dictionary types
 
 The following is a list of supported dictionary types:
 
@@ -43,7 +43,7 @@ The following is a list of supported dictionary types:
 * words
 * phone_numbers
 
-#### Defining Custom Dictionaries
+### Defining Custom Dictionaries
 
 You can define a custom dictionary by creating a file named for the dictionary name you want. So if you want a dictionary of cat species (i.e. `dict("cats")`), you would create a file called cats (note that there is no extension). 
 
@@ -79,6 +79,6 @@ Which would output something like:
 }
 ```
 
-#### Custom Dictionary Formats and Composite Formats
+### Custom Dictionary Formats and Composite Formats
 
 TODO: fill out this section
