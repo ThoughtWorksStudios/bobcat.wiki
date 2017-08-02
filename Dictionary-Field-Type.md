@@ -49,6 +49,8 @@ You can define a custom dictionary by creating a file named for the dictionary n
 
 At this point the cats dictionary is empty which isn't very useful. You can add possible values to the dictionary by adding the values to the dictionary file. Each value should be separated by a newline (\n).
 
+Note: You can specify where "datagen" will look for custom dictionary files using the `-d` argument.
+
 Example:
 Here's a possible cats dictionary
 ```
@@ -77,5 +79,6 @@ Which would output something like:
 }
 ```
 
-You can specify the location of custom dictionary files using the `-d` argument.
+#### Custom Dictionary Formats and Composite Formats
 
+TODO: fill out this section
