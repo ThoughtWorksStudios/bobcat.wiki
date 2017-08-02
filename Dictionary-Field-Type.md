@@ -79,6 +79,50 @@ Which would output something like:
 }
 ```
 
-### Custom Dictionary Formats and Composite Formats
+### Custom Dictionary Formats and Composite Formats (WIP)
 
-TODO: fill out this section
+A good example of composite formats is the full name dictionary format (full_names_format). It contains the following 
+```
+$ cat full_names_format
+first_names| |last_names
+```
+So when you have a specification file like:
+```
+Person: {
+  full_name dict("full_names")
+}
+
+generate (2, Person)
+```
+You'd get output like:
+```
+{
+  "Person": [
+    { "full_name": "Rick Sanchez" },
+    { "full_name": "Morty Smith" }
+  ]
+}
+```
+
+It's also possible to reference other formats within a composite format:
+```
+$ cat thing_format
+full_names_format| |c###
+```
+So when you have a specification file like:
+```
+Person: {
+  thing dict("thing")
+}
+
+generate (2, Person)
+```
+You'd get output like:
+```
+{
+  "Person": [
+    { "thing": "Rick Sanchez c137" },
+    { "thing": "Morty Smith c132" }
+  ]
+}
+```
