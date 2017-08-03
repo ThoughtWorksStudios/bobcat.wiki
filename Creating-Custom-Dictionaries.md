@@ -40,7 +40,7 @@ $ cat entities.json
 
 ## Dictionary Formats
 
-Dictionary files with the filename suffix of `_format` contains a list of formats for possible values instead of a list of possible values. 
+Dictionary files with the filename suffix of `_format` contain a list of formats of possible values. 
 
 There are a few key components to dictionary formats:
 
@@ -75,25 +75,22 @@ $ cat entities.json
 }
 ```
 
-
-
 ### Composite Formats
 
-A composite dictionary is a dictionary that is made up of other dictionaries. A good example of composite formats is the full name composite dictionary ([full_names_composite](https://github.com/ThoughtWorksStudios/datagen/blob/master/dictionary/data/en/full_names_format)). It contains the following: 
+A composite format allows for the reference of other dictionaries. The possible values will be composed of values from referenced dictionaries. References are separated from other parts of the format by the reserved character `|`
+
+A good example of a composite format is the full name dictionary ([full_names_format](https://github.com/ThoughtWorksStudios/datagen/blob/master/dictionary/data/en/full_names_format)). It contains the following: 
 ```
-$ cat full_names_composite
+$ cat full_names_format
 first_names| |last_names
-```
-So when you have a specification file like:
-```
+$ cat person.lang
 Person: {
   full_name dict("full_names")
 }
 
 generate (2, Person)
-```
-You'd get output like:
-```
+$ ./bobcat person.lang
+$ cat entities.json
 {
   "Person": [
     { "full_name": "Rick Sanchez" },
@@ -101,23 +98,19 @@ You'd get output like:
   ]
 }
 ```
-It's important to note that composite dictionaries filenames must have the suffix `_composite` or they will not be processed as a composite dictionary. 
-
-It's also possible to reference other composite dictionaries as well:
+#### Nesting Composite Formats
+It's also possible to reference other composite format dictionaries as well:
 ```
 $ cat thing_composite
 full_names_format| |c###
-```
-So when you have a specification file like:
-```
+$ cat person.lang
 Person: {
   thing dict("thing")
 }
 
 generate (2, Person)
-```
-You'd get output like:
-```
+$ ./bobcat person.lang
+$ cat entities.json
 {
   "Person": [
     { "thing": "Rick Sanchez c137" },
