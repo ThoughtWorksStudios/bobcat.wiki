@@ -98,6 +98,7 @@ $ cat entities.json
   ]
 }
 ```
+
 #### Nesting Composite Formats
 It's also possible to reference other composite format dictionaries as well:
 ```
