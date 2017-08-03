@@ -36,9 +36,48 @@ $ cat entities.json
 }
 ```
 
-**Note:** You can specify where "datagen" will look for custom dictionary files using the `-d` argument. If it's not specified, then "datagen" will look for dictionary files where the specification file is located.
+**Note:** You can specify where bobcat will look for custom dictionary files using the `-d` argument. If it's not specified, then bobcat will look for dictionary files where the specification file is located.
 
-## Composite Dictionaries
+## Dictionary Formats
+
+Dictionary files with the filename suffix of `_format` contains a list of formats for possible values instead of a list of possible values. 
+
+There are a few key components to dictionary formats:
+
+### Numeric formats
+
+The pound sign is used represent an arbitrary integer. So when you get a value from the dictionary each `#` will be replaced by in integer. 
+
+A simple example is the phone numbers dictionary:
+```
+$ cat phone_numbers_format
+#-###-###-####
+###-###-####
+cat person.lang
+Person: {
+  phone dict("phone_numbers")
+}
+generate(3, Person)
+$ ./bobcat person.lang
+$ cat entities.json
+{
+  "Person": [
+    {
+      "phone": "1-123-432-1234"
+    },
+    {
+      "phone": "321-654-9876"
+    },
+    {
+      "phone": "7-666-666-1234"
+    }
+  ]
+}
+```
+
+
+
+### Composite Formats
 
 A composite dictionary is a dictionary that is made up of other dictionaries. A good example of composite formats is the full name composite dictionary ([full_names_composite](https://github.com/ThoughtWorksStudios/datagen/blob/master/dictionary/data/en/full_names_format)). It contains the following: 
 ```
