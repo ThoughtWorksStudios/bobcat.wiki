@@ -50,7 +50,7 @@ You can define a custom dictionary by creating a file named for the dictionary n
 
 At this point the cats dictionary is empty which isn't very useful. You can add possible values to the dictionary by adding the values to the dictionary file. Each value should be separated by a newline (\n).
 
-Note: You can specify where "datagen" will look for custom dictionary files using the `-d` argument.
+Note: You can specify where "datagen" will look for custom dictionary files using the `-d` argument. If it's not specified, then "datagen" will look for dictionary files in your current location.
 
 Example:
 Here's a possible cats dictionary
