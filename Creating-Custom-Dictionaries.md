@@ -38,11 +38,11 @@ $ cat entities.json
 
 **Note:** You can specify where "datagen" will look for custom dictionary files using the `-d` argument. If it's not specified, then "datagen" will look for dictionary files where the specification file is located.
 
-### Custom Dictionary Formats and Composite Formats
+## Composite Dictionaries
 
-A good example of composite formats is the full name dictionary format ([full_names_format](https://github.com/ThoughtWorksStudios/datagen/blob/master/dictionary/data/en/full_names_format)). It contains the following 
+A composite dictionary is a dictionary that is made up of other dictionaries. A good example of composite formats is the full name composite dictionary ([full_names_composite](https://github.com/ThoughtWorksStudios/datagen/blob/master/dictionary/data/en/full_names_format)). It contains the following: 
 ```
-$ cat full_names_format
+$ cat full_names_composite
 first_names| |last_names
 ```
 So when you have a specification file like:
@@ -62,10 +62,11 @@ You'd get output like:
   ]
 }
 ```
+It's important to note that composite dictionaries filenames must have the suffix `_composite` or they will not be processed as a composite dictionary. 
 
-It's also possible to reference other formats within a composite format:
+It's also possible to reference other composite dictionaries as well:
 ```
-$ cat thing_format
+$ cat thing_composite
 full_names_format| |c###
 ```
 So when you have a specification file like:
