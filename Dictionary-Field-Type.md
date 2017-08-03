@@ -1,10 +1,10 @@
 # Dictionaries
 
-The dictionary field type can be used to generate a value from a list of possibilities. This tool offers a handful of builtin dictionaries, and is able to use custom dictionaries provided by the user.
+The dictionary field type can be used to generate a value from a list of possibilities. This tool offers a handful of builtin dictionaries, and is able to use custom dictionaries that you can define yourself.
 
 ### Builtin dictionary types
 
-The following is a list of supported dictionary types:
+The following are the out of the box dictionaries:
 
 * adjectives
 * characters
@@ -46,15 +46,17 @@ The following is a list of supported dictionary types:
 
 ### Defining Custom Dictionaries
 
-You can define a custom dictionary by creating a file named for the dictionary name you want. So if you want a dictionary of cat species (i.e. `dict("cats")`), you would create a file called cats (note that there is no extension). 
+Defining a basic custom dictionary is fairly straight forward.
 
-At this point the cats dictionary is empty which isn't very useful. You can add possible values to the dictionary by adding the values to the dictionary file. Each value should be separated by a newline (\n).
-
-Note: You can specify where "datagen" will look for custom dictionary files using the `-d` argument. If it's not specified, then "datagen" will look for dictionary files where the specification file is located.
-
-Example:
-Here's a possible cats dictionary
+1. Create a file named for the dictionary name you want. For example, if you want a dictionary of cat species (i.e. `dict("cats")`), you would create a file called cats (note that there is no extension). This will be where the list of possibilities will be located.
 ```
+$ touch cats
+```
+
+2. At this point the cats dictionary is empty which isn't very useful. You can add possible values to the dictionary by adding the values to the dictionary file. Each value should be separated by a newline (\n). See the example bellow:
+```
+$ echo -e "lion\ndomestic\ntiger\npanther\nbobcat" > cats
+$ cat cats
 lion
 domestic
 tiger
@@ -62,16 +64,16 @@ panther
 bobcat
 ```
 
-Then you can use the dictionary within your spec file:
+At this point, you've successfully created a custom dictionary. You can now use this dictionary in your spec files.
 ```
+$ cat person.lang
 Person: {
   favorite_animal dict("cats")
 }
 
 generate (2, Person)
-```
-Which would output something like: 
-```
+$ ./datagen person.lang
+$ cat entities.json
 {
   "Person": [
     { "favorite_animal": "bobcat" },
@@ -79,6 +81,8 @@ Which would output something like:
   ]
 }
 ```
+
+**Note:** You can specify where "datagen" will look for custom dictionary files using the `-d` argument. If it's not specified, then "datagen" will look for dictionary files where the specification file is located.
 
 ### Custom Dictionary Formats and Composite Formats
 
