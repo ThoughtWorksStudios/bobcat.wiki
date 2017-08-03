@@ -26,7 +26,7 @@ Person: {
 }
 
 generate (2, Person)
-$ ./datagen person.lang
+$ ./bobcat person.lang
 $ cat entities.json
 {
   "Person": [
@@ -58,7 +58,7 @@ Person: {
   phone dict("phone_numbers")
 }
 generate(3, Person)
-$ ./datagen person.lang
+$ ./bobcat person.lang
 $ cat entities.json
 {
   "Person": [
@@ -79,7 +79,7 @@ $ cat entities.json
 
 A composite format allows for the reference of other dictionaries. The possible values will be composed of values from referenced dictionaries. References are separated from other parts of the format by the reserved character `|`
 
-A good example of a composite format is the full name dictionary ([full_names_format](https://github.com/ThoughtWorksStudios/datagen/blob/master/dictionary/data/en/full_names_format)). It contains the following: 
+A good example of a composite format is the full name dictionary ([full_names_format](https://github.com/ThoughtWorksStudios/bobcat/blob/master/dictionary/data/en/full_names_format)). It contains the following: 
 ```
 $ cat full_names_format
 first_names| |last_names
@@ -89,7 +89,7 @@ Person: {
 }
 
 generate (2, Person)
-$ ./datagen person.lang
+$ ./bobcat person.lang
 $ cat entities.json
 {
   "Person": [
@@ -110,7 +110,7 @@ Person: {
 }
 
 generate (2, Person)
-$ ./datagen person.lang
+$ ./bobcat person.lang
 $ cat entities.json
 {
   "Person": [
