@@ -50,7 +50,7 @@ Person: {
   name dict("first_names")
 }
 generate(2, Person)
-$ ./datagen person.lang
+$ ./bobcat person.lang
 $ cat entities.json
 {
   "Person": [
