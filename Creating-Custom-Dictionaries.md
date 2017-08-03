@@ -1,4 +1,4 @@
-### Defining Custom Dictionaries
+## Definition
 
 Defining a basic custom dictionary is fairly straight forward.
 
