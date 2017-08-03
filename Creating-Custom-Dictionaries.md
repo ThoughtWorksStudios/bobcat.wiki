@@ -58,7 +58,7 @@ Person: {
   phone dict("phone_numbers")
 }
 generate(3, Person)
-$ ./bobcat person.lang
+$ ./datagen person.lang
 $ cat entities.json
 {
   "Person": [
@@ -89,7 +89,7 @@ Person: {
 }
 
 generate (2, Person)
-$ ./bobcat person.lang
+$ ./datagen person.lang
 $ cat entities.json
 {
   "Person": [
@@ -102,7 +102,7 @@ $ cat entities.json
 #### Nesting Composite Formats
 It's also possible to reference other composite format dictionaries as well:
 ```
-$ cat thing_composite
+$ cat thing_format
 full_names_format| |c###
 $ cat person.lang
 Person: {
@@ -110,7 +110,7 @@ Person: {
 }
 
 generate (2, Person)
-$ ./bobcat person.lang
+$ ./datagen person.lang
 $ cat entities.json
 {
   "Person": [
