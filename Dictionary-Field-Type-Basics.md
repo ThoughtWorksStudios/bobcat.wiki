@@ -47,7 +47,7 @@ Example:
 ```
 $cat person.lang
 Person: {
-  name dict("full_names")
+  name dict("first_names")
 }
 generate(2, Person)
 $ ./datagen person.lang
