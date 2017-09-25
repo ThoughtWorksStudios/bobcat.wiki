@@ -1,2 +1,0 @@
-* List Item
-  - Inner Item
