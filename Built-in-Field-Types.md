@@ -1,17 +1,3 @@
-#### Built-in Field Types
-| name            | generates                                         | arguments=(defaults)                         | supports [unique](https://github.com/ThoughtWorksStudios/bobcat/wiki/Built-in-Field-Types#unique-value-flag) flag |
-|-----------------|---------------------------------------------------|----------------------------------------------|----------------------|
-| string          | a string of random characters of specified length | (length=5)                                   | yes                  |
-| decimal         | a random floating point within a given range      | (min=1.0, max=10.0)                          | yes                  |
-| integer         | a random integer within a given range             | (min=1, max=10)                              | yes                  |
-| bool            | true or false                                     | none                                         | no                   |
-| serial          | an auto-incrementing integer, starting at 1       | none                                         | yes                  |
-| uid             | a 20-character unique id (MongoID compatible)     | none                                         | yes                  |
-| [date](https://github.com/ThoughtWorksStudios/bobcat/wiki/Built-in-Field-Types#customizing-date-formats)            | a date within a given range                       | (min=UNIX_EPOCH, max=NOW, optionalformat="") | yes                  |
-| dict            | an entry from a specified dictionary (see [Dictionary Basics](https://github.com/ThoughtWorksStudios/bobcat/wiki/Dictionary-Field-Type-Basics) and [Custom Dictionaries](https://github.com/ThoughtWorksStudios/bobcat/wiki/Creating-Custom-Dictionaries) for more details) | ("dictionary_name") -- no default | yes                   |
-| [enum](https://github.com/ThoughtWorksStudios/bobcat/wiki/Built-in-Field-Types#enumerated-field)            | a random value from the given collection          | ([val1, ..., valN])                          | yes                   |
-| [distribution](https://github.com/ThoughtWorksStudios/bobcat/wiki/Built-in-Field-Types#distribution-field)    | data distribution for specified field             | none                                         | no                   |
-
 ### Customizing date formats
 
 The build-in date field (i.e. `date(min, max, format)`) can take an optional 3rd argument: a `strftime` format string, e.g. `"%b %d, %Y %H:%M:%S"` All dates generated for that field will adhere to the format provided. 
