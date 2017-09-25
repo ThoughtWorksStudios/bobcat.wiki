@@ -42,7 +42,7 @@ The following are currently supported, builtin distributions:
 
 | Name      | Value                                                                                | Allowed Fields | Format                                      |
 |-----------|--------------------------------------------------------------------------------------|----------------|---------------------------------------------|
-| `normal`  | The [normal gaussian distribution](https://en.wikipedia.org/wiki/Normal_distribution)| $float         | (normal, decimial(..), $float(..), ...)     |
+| `normal`  | The [normal gaussian distribution](https://en.wikipedia.org/wiki/Normal_distribution)| $float         | (normal, $float(..), $float(..), ...)       |
 | `uniform` | A uniform distribution                                                               | $int, $float   | (uniform, $int(..), $int(..), ...)          |
 | `percent` | specify the % something should occur                                                 | all            | (percent, x% => field(..), y% => field(..)) |
 | `weighted`| probability weights                                                                  | all            | (weighted, x => field(..), y => field(..))  |
