@@ -1,10 +1,10 @@
 ### Customizing date formats
 
-The build-in date field (i.e. `date(min, max, format)`) can take an optional 3rd argument: a `strftime` format string, e.g. `"%b %d, %Y %H:%M:%S"` All dates generated for that field will adhere to the format provided. 
- 
-### Enumerated Field (`enum`)
+The build-in date field (i.e. `$date(min, max, format)`) can take an optional 3rd argument: a `strftime` format $string, e.g. `"%b %d, %Y %H:%M:%S"` All dates generated for that field will adhere to the format provided.
 
-Enumerated values are sort of like inlined dictionaries. `enum(collection)` picks a value from the given collection:
+### Enumerated Field (`$enum`)
+
+Enumerated values are sort of like inlined $dictionaries. `$enum(collection)` picks a value from the given collection:
 
 ```
 # declare a collection
@@ -12,16 +12,16 @@ Enumerated values are sort of like inlined dictionaries. `enum(collection)` pick
 let statuses = ["To do", "Doing", "Done!"]
 
 entity Work {
-  status enum(statuses) # randomly picks from statuses
+  status $enum(statuses) # randomly picks from statuses
 }
 ```
 
-`generate()` statements also yield collections of `$id`s from generated entities. This can be used in conjunction with `enum` fields to define relationships:
+`generate()` statements also yield collections of `$id`s from generated entities. This can be used in conjunction with `$enum` fields to define relationships:
 
 ```
 entity CatalogItem {
-  name: string,
-  sku: integer(1000, 3000)
+  name: $string,
+  sku:  $int(1000, 3000)
 }
 
 # Assign the collection from generate() to a variable
@@ -29,7 +29,7 @@ let Catalog = generate(20, CatalogItem)
 
 # each cart will have 1 - 5 CatalogItems as its contents
 entity ShoppingCart {
-  contents: enum(Catalog)<1..5>
+  contents: $enum(Catalog)<1..5>
 }
 
 ```
@@ -40,34 +40,34 @@ Distribution fields allow you the specify the shape that the generated data shou
 
 The following are currently supported, builtin distributions:
 
-| Name      | Value                                                                                | Allowed Fields   | Format                                      |
-|-----------|--------------------------------------------------------------------------------------|------------------|---------------------------------------------|
-| `normal`  | The [normal gaussian distribution](https://en.wikipedia.org/wiki/Normal_distribution)| Decimal          | (normal, decimial(..), decimal(..), ...)    |
-| `uniform` | A uniform distribution                                                               | integer, decimal | (uniform, integer(..), integer(..), ...)    |
-| `percent` | specify the % something should occur                                                 | all              | (percent, x% => field(..), y% => field(..)) |
-| `weighted`| probability weights                                                                  | all              | (weighted, x => field(..), y => field(..))  |
+| Name      | Value                                                                                | Allowed Fields | Format                                      |
+|-----------|--------------------------------------------------------------------------------------|----------------|---------------------------------------------|
+| `normal`  | The [normal gaussian distribution](https://en.wikipedia.org/wiki/Normal_distribution)| $float         | (normal, decimial(..), $float(..), ...)     |
+| `uniform` | A uniform distribution                                                               | $int, $float   | (uniform, $int(..), $int(..), ...)          |
+| `percent` | specify the % something should occur                                                 | all            | (percent, x% => field(..), y% => field(..)) |
+| `weighted`| probability weights                                                                  | all            | (weighted, x => field(..), y => field(..))  |
 
 
 example:
 ```
 entity User {
-  name: dict("full_names"),
+  name: $dict("full_names"),
   age: distribution(percent,
-    25% => decimal(1.0, 18.0),
-    50% => decimal(18.0, 50.0),
-    25% => decimal(50.0, 80.0)
+    25% => $float(1.0, 18.0),
+    50% => $float(18.0, 50.0),
+    25% => $float(50.0, 80.0)
   ),
   favorite_number: distribution(weighted,
-    55  => integer(1, 15),
-    500 => integer(15, 30),
-    2   => integer(30, 80)
+    55  => $int(1, 15),
+    500 => $int(15, 30),
+    2   => $int(30, 80)
   ),
-  weight: distribution(normal, decimal(1.0, 400.0)),
+  weight: distribution(normal, $float(1.0, 400.0)),
   status: distribution(percent,
-    10% => enum(["disabled"]),
-    90% => enum(["pending", "active"])
+    10% => $enum(["disabled"]),
+    90% => $enum(["pending", "active"])
   ),
-  email: dict("email_address"),
+  email: $dict("email_address"),
   email_confirmed: distribution(percent,
     50% => "yes",
     50% => "no"
@@ -80,17 +80,17 @@ You can constrain the generated values for most built-in fields types to be uniq
 
 ```
 entity CatalogItem {
-  name: string(10) unique,
-  sku:  integer(1000, 3000)
+  name: $string(10) unique,
+  sku:  $int(1000, 3000)
 }
 ```
 
-It's important to note that built-in field types bool and distribution don't support the unique flag (nor do the other field types such as literal or entity), and that it may not be possible to provide unique values under certain conditions. The following example is a case where there don't exist enough unique possible values which will cause an error to be returned.
+It's important to note that built-in field types $bool and distribution don't support the unique flag (nor do the other field types such as literal or entity), and that it may not be possible to provide unique values under certain conditions. The following example is a case where there don't exist enough unique possible values which will cause an error to be returned.
 
 ```
 entity Human {
-  name: dict("full_names"),
-  age:  integer(1, 10) unique
+  name: $dict("full_names"),
+  age:  $int(1, 10) unique
 }
 
 generate(50, Human)
