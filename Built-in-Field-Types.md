@@ -1,11 +1,6 @@
 ### Customizing date formats
 
 The build-in date field (i.e. `date(min, max, format)`) can take an optional 3rd argument: a `strftime` format string, e.g. `"%b %d, %Y %H:%M:%S"` All dates generated for that field will adhere to the format provided. 
-
-If you need to customize the format of a literal date field (constant date value), you have 2 options:
-
-1. Use `date()` where min and max are the same: `date(2017-01-01, 2017-01-01, "%b %d, %Y")`
-2. Use a literal string field instead, as JSON doesn't really have date types anyway (dates are always serialized to strings)
  
 ### Enumerated Field (`enum`)
 
