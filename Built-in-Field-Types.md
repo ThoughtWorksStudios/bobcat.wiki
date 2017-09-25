@@ -1,17 +1,16 @@
 #### Built-in Field Types
-
-| name            | generates                                         | arguments=(defaults)                         |
-|-----------------|---------------------------------------------------|----------------------------------------------|
-| string          | a string of random characters of specified length | (length=5)                                   |
-| decimal         | a random floating point within a given range      | (min=1.0, max=10.0)                          |
-| integer         | a random integer within a given range             | (min=1, max=10)                              |
-| bool            | true or false                                     | none                                         |
-| serial          | an auto-incrementing integer, starting at 1       | none                                         |
-| uid             | a 20-character unique id                          | none                                         |
-| [date](#customizing-date-formats)            | a date within a given range                       | (min=UNIX_EPOCH, max=NOW, optionalformat="") |
-| dict            | an entry from a specified dictionary (see [Dictionary Basics](https://github.com/ThoughtWorksStudios/bobcat/wiki/Dictionary-Field-Type-Basics) and [Custom Dictionaries](https://github.com/ThoughtWorksStudios/bobcat/wiki/Creating-Custom-Dictionaries) for more details) | ("dictionary_name") -- no default |
-| [enum](#enumerated-field)            | a random value from the given collection          | ([val1, ..., valN])                          |
-| [distribution](#distribution-field)    | data distribution for specified field             | none                                         |
+| name            | generates                                         | arguments=(defaults)                         | supports [unique](https://github.com/ThoughtWorksStudios/bobcat/wiki/Built-in-Field-Types#unique-value-flag) flag |
+|-----------------|---------------------------------------------------|----------------------------------------------|----------------------|
+| string          | a string of random characters of specified length | (length=5)                                   | yes                  |
+| decimal         | a random floating point within a given range      | (min=1.0, max=10.0)                          | yes                  |
+| integer         | a random integer within a given range             | (min=1, max=10)                              | yes                  |
+| bool            | true or false                                     | none                                         | no                   |
+| serial          | an auto-incrementing integer, starting at 1       | none                                         | yes                  |
+| uid             | a 20-character unique id (MongoID compatible)     | none                                         | yes                  |
+| [date](https://github.com/ThoughtWorksStudios/bobcat/wiki/Built-in-Field-Types#customizing-date-formats)            | a date within a given range                       | (min=UNIX_EPOCH, max=NOW, optionalformat="") | yes                  |
+| dict            | an entry from a specified dictionary (see [Dictionary Basics](https://github.com/ThoughtWorksStudios/bobcat/wiki/Dictionary-Field-Type-Basics) and [Custom Dictionaries](https://github.com/ThoughtWorksStudios/bobcat/wiki/Creating-Custom-Dictionaries) for more details) | ("dictionary_name") -- no default | yes                   |
+| [enum](https://github.com/ThoughtWorksStudios/bobcat/wiki/Built-in-Field-Types#enumerated-field)            | a random value from the given collection          | ([val1, ..., valN])                          | yes                   |
+| [distribution](https://github.com/ThoughtWorksStudios/bobcat/wiki/Built-in-Field-Types#distribution-field)    | data distribution for specified field             | none                                         | no                   |
 
 ### Customizing date formats
 
